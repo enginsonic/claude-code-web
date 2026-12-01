@@ -60,3 +60,34 @@ test("localStorage corrotto non rompe l'app", async () => {
   assert.equal(await count(), "0 da fare su 0");
   assert.deepEqual(errors, []);
 });
+
+test("filtri: da fare / fatte / tutte", async () => {
+  await add("a"); await add("b");
+  await page.locator("li input[type=checkbox]").first().check();
+  await page.click('[data-filter="open"]');
+  assert.equal(await page.locator("li").count(), 1);
+  await page.click('[data-filter="done"]');
+  assert.equal(await page.locator("li.done").count(), 1);
+  await page.click('[data-filter="all"]');
+  assert.equal(await page.locator("li").count(), 2);
+});
+
+test("cancella completate", async () => {
+  await add("a"); await add("b");
+  await page.locator("li input[type=checkbox]").first().check();
+  await page.click("#clear");
+  assert.equal(await page.locator("li").count(), 1);
+  assert.equal(await page.locator("#clear").isHidden(), true);
+});
+
+test("modifica con doppio click: Enter salva, Escape annulla", async () => {
+  await add("vecchio");
+  await page.locator("li span").dblclick();
+  await page.fill("li input.edit", "nuovo");
+  await page.press("li input.edit", "Enter");
+  assert.equal(await page.locator("li span").textContent(), "nuovo");
+  await page.locator("li span").dblclick();
+  await page.fill("li input.edit", "scartato");
+  await page.press("li input.edit", "Escape");
+  assert.equal(await page.locator("li span").textContent(), "nuovo");
+});
