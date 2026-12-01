@@ -13,3 +13,7 @@ li.done span { text-decoration: line-through; color: var(--muted); }
 li span { flex: 1; }
 li button { border: 0; background: none; color: var(--accent); }
 #count { color: var(--muted); font-size: .9rem; }
+#filters { display: flex; gap: .5rem; margin: 1rem 0 0; }
+#filters button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+li input.edit { flex: 1; }
+#clear { margin-top: .5rem; }
