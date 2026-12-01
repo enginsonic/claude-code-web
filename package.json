@@ -1,0 +1,7 @@
+{
+  "name": "task-list",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
