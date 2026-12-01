@@ -1,0 +1,15 @@
+:root { --bg: #fafafa; --fg: #1a1a1a; --muted: #777; --accent: #2b59c3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181d; --fg: #eee; --muted: #888; --accent: #7fa3f5; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+form { display: flex; gap: .5rem; }
+input { flex: 1; padding: .5rem; font: inherit; }
+button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid #8884; }
+li.done span { text-decoration: line-through; color: var(--muted); }
+li span { flex: 1; }
+li button { border: 0; background: none; color: var(--accent); }
+#count { color: var(--muted); font-size: .9rem; }
